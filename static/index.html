@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Метр — оценка аренды</title>
+  <link rel="stylesheet" href="/static/style.css?v=2">
+  <script defer src="/static/app.js?v=2"></script>
+</head>
+<body>
+<header>
+  <div class="wrap top">
+    <div class="brand"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+      <rect width="34" height="34" rx="3" fill="#145948"/>
+      <path d="M7 25V14l10-7 10 7v11M13 25V15l4 4 4-4v10" fill="none" stroke="white" stroke-width="2.3" stroke-linejoin="round"/>
+    </svg>Метр</div>
+    <nav>
+      <button id="home" class="active">Оценка</button>
+      <button id="saved">История</button>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <p id="error" role="alert" hidden></p>
+  <div id="calculator">
+    <section class="hero">
+      <div>
+        <h1>Сколько стоит аренда?</h1>
+        <p>Сравните цену квартиры с похожими предложениями.</p>
+      </div>
+    </section>
+    <div class="layout">
+      <form id="offer">
+        <h2>Параметры квартиры</h2>
+        <label>Район
+          <select name="district">
+            <option>Южный</option><option>Восточный</option>
+            <option>Западный</option><option>Набережный</option>
+            <option>Северный</option><option>Центральный</option>
+          </select>
+        </label>
+        <fieldset>
+          <legend>Комнаты</legend>
+          <div class="rooms">
+            <label><input type="radio" name="rooms" value="0">Студия</label>
+            <label><input type="radio" name="rooms" value="1" checked>1</label>
+            <label><input type="radio" name="rooms" value="2">2</label>
+            <label><input type="radio" name="rooms" value="3">3</label>
+          </div>
+        </fieldset>
+        <div class="pair">
+          <label>Площадь, м²<input name="area_m2" type="number" required min="10" max="300" value="41"></label>
+          <label>До метро, мин<input name="metro_min" type="number" required min="0" max="90" value="29"></label>
+        </div>
+        <label>Ремонт
+          <select name="renovation">
+            <option value="простой">Простой</option>
+            <option value="стандартный" selected>Стандартный</option>
+            <option value="улучшенный">Улучшенный</option>
+          </select>
+        </label>
+        <label>Аренда в месяц, ₽
+          <input name="rent_rub" type="number" required min="1" max="1000000" value="31000">
+        </label>
+        <button class="primary">Оценить квартиру <span>→</span></button>
+      </form>
+      <div class="results">
+        <section id="result" aria-live="polite"></section>
+        <section class="panel">
+          <h2>Сравнение районов</h2>
+          <p class="muted">Медиана в месяц при тех же параметрах</p>
+          <div id="bars"></div>
+        </section>
+      </div>
+    </div>
+    <details id="list" hidden>
+      <summary>Похожие объявления</summary>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>№</th><th>Район</th><th>Комнаты</th><th>Площадь</th><th>Этаж</th><th>До метро</th><th>Аренда / мес.</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </details>
+    <details>
+      <summary>Как рассчитывается оценка?</summary>
+      <p>Для расчёта используем синтетические данные вымышленных районов. Сравниваем квартиры с таким же числом комнат и ремонтом. Площадь может отличаться на 15%, путь до метро — на 7 минут. Для оценки берём медиану минимум 10 объявлений в выбранном районе.</p>
+      <p>Диапазон охватывает средние 50% цен. Превышение медианы более чем на 15% выделено как повод проверить условия. Этаж, мебель и балкон могут объяснить разницу.</p>
+      <p>Введённую квартиру считаем новым предложением вне таблицы. В отличие от проверки объявлений в ноутбуке, здесь мы не исключаем запись по номеру.</p>
+    </details>
+  </div>
+  <section id="history" hidden>
+    <h1>История оценок</h1>
+    <p>Здесь хранятся расчёты, которые вы сохранили на этом компьютере.</p>
+    <div id="records"></div>
+  </section>
+</main>
+</body>
+</html>

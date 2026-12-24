@@ -1,0 +1,116 @@
+* { box-sizing: border-box }
+:root {
+  --green: #125645;
+  --ink: #17352d;
+  --line: #dce4dc;
+  --gray: #576b64;
+}
+body {
+  margin: 0;
+  font: 16px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  color: var(--ink);
+  background: #f6f7f7;
+}
+.wrap { width: min(1090px, 92%); margin: auto }
+main { padding-bottom: clamp(72px, 10vh, 120px) }
+header { background: white; border-bottom: 1px solid var(--line) }
+.top, .hero, .pair, .brand, nav, .between, .primary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.top { height: 60px }
+.brand { font-size: 26px; font-weight: 750; letter-spacing: -1px; gap: 9px }
+button, input, select { font: inherit; color: inherit }
+button {
+  cursor: pointer;
+  border: 0;
+  background: transparent;
+  border-radius: 3px;
+  padding: 9px 15px;
+  font-weight: 600;
+  font-size: 15px;
+}
+button:hover, .active { background: #e1f0e5; color: var(--green) }
+button:disabled { cursor: default; opacity: .75 }
+.hero { padding: 32px 0 24px }
+h1, h2, p { margin: 0 }
+h1 { font-size: clamp(30px, 3.5vw, 36px); letter-spacing: -.025em; line-height: 1.15 }
+h2 { font-size: 21px; letter-spacing: -.025em }
+.hero p, #history > p { margin-top: 9px; color: var(--gray); font-size: 17px }
+.layout { display: grid; grid-template-columns: 4fr 6fr; gap: 22px; align-items: start }
+form, .panel, #result, details, article {
+  border-radius: 4px;
+  background: white;
+  border: 1px solid var(--line);
+  padding: 25px 28px;
+}
+form, .results { display: grid; gap: 18px }
+fieldset { margin: 0; padding: 0; border: none; min-width: 0 }
+label, legend { display: block; padding: 0; font-weight: 550; font-size: 14px }
+input, select, .rooms label {
+  background: #fff;
+  border: 1px solid #cdd9d2;
+  font-size: 16px;
+  font-weight: 400;
+  border-radius: 3px;
+  padding: 10px 12px;
+  margin-top: 6px;
+  width: 100%;
+  height: 45px;
+}
+.pair label { width: calc(50% - 6px) }
+.rooms { display: flex; gap: 7px }
+.rooms label { cursor: pointer; text-align: center; padding-inline: 5px }
+.rooms input { position: absolute; opacity: 0; width: 1px; height: 1px }
+.rooms label:has(:checked) { background: #e5f4e9; border-color: var(--green); color: var(--green); font-weight: bold }
+:focus-visible, .rooms label:has(:focus-visible) { outline: 3px solid #e89f59 }
+.primary { background: var(--green); color: white }
+.primary { padding: 11px 18px; font-size: 16px; margin-top: 4px }
+.primary span { font-size: 21px }
+.primary:hover { background: #093d31; color: white }
+#result button { background: #fff; border: 1px solid #98b3a9; color: var(--green); padding: 7px 11px; font-size: 14px }
+#result button:hover { background: #e5f4e9 }
+.amount { font-size: 36px; font-weight: 650; letter-spacing: -1.5px; margin: 4px 0 }
+.amount small { font-size: 16px; letter-spacing: 0; font-weight: 400 }
+.hint, #conversion, #result a { font-size: 14px; color: var(--gray) }
+#conversion { margin-top: 10px }
+.notice { display: inline-block; color: var(--green); font-size: 15px; font-weight: 600; margin: 5px 0 10px }
+.warn { color: #984014 }
+.actions { border-top: 1px solid var(--line); padding-top: 13px; margin-top: 16px }
+.muted { color: var(--gray); font-size: 14px }
+.bar {
+  display: grid;
+  grid-template-columns: 112px 1fr 96px;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  margin-top: 13px;
+}
+.bar b { text-align: right; font-variant-numeric: tabular-nums }
+.track { height: 11px; background: #eff3ed; border-radius: 0 }
+.track div { background: #a0c8b4; height: 100%; border-radius: inherit }
+.chosen { color: var(--green); font-weight: bold }
+.chosen .track div { background: var(--green) }
+details, article { margin-top: 18px }
+details p, article p { margin-top: 10px; color: var(--gray) }
+summary { cursor: pointer; font-weight: 600 }
+.scroll { max-height: 320px; overflow: auto; margin-top: 15px }
+table { border-collapse: collapse; width: 100%; white-space: nowrap }
+td, th { padding: 10px; text-align: right; border-bottom: 1px solid var(--line) }
+th { position: sticky; top: 0; background: white }
+#history { padding: 38px 0 }
+#records { margin-top: 24px }
+article button { background: #e1f0e5; margin: 14px 10px 0 0 }
+#error { color: #892f19; margin-top: 12px }
+@media(max-width: 800px) {
+  .layout { grid-template-columns: 1fr }
+  .hero { padding: 26px 0 }
+  form, .panel, #result, details, article { padding: 19px }
+  .bar { grid-template-columns: 96px 1fr 80px; gap: 5px; font-size: 13px }
+  nav { gap: 0 }
+  nav button { padding-inline: 10px }
+  .between { flex-wrap: wrap }
+  .amount { font-size: 36px }
+}
